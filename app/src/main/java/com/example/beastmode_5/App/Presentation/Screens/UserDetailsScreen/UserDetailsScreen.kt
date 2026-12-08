@@ -120,6 +120,7 @@ fun UserDetailsScreen(viewmodel: UserDetailsScreenViewModel,navcontroller: NavCo
                         viewmodel.totalreportsinroom,
                         viewmodel.WaitingtoSync,
                         viewmodel.CloudStatus,
+                        viewmodel.UnifiedAreaCount,
                         onEditClick = {
                             viewmodel.UpdateUserNameforchangeonEditClickButton()
                             viewmodel.updateshowbottomsheetupdatesettrue()

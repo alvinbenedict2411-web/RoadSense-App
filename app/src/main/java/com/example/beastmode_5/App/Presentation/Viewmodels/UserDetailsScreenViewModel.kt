@@ -12,6 +12,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.beastmode_5.App.Data.FireBase.FireBaseDataClass.PotholeFireBase
 import com.example.beastmode_5.App.Data.FireBase.Firebase.FireBase
 import com.example.beastmode_5.App.Data.Reposistory.RepositoryImplementation
+import com.example.beastmode_5.App.Data.RoomDataBase.Pothole
 import com.example.beastmode_5.App.Data.RoomDataBase.PotholeDataBase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.UserProfileChangeRequest
@@ -73,10 +74,21 @@ class UserDetailsScreenViewModel(application: Application): AndroidViewModel(app
     var showbottomsheetforusernamechange by mutableStateOf(false)
         private set
 
+    var UnifiedAreaCount by mutableStateOf<Int>(0)
+        private set
+
+    var allpotholedfromRoom by mutableStateOf<List<Pothole>>(emptyList())
+        private set
+
+    var allpotholesfromCloud by mutableStateOf<List<PotholeFireBase>>(emptyList())
+        private set
+
     fun getlivedataroom(){
         viewModelScope.launch{
             repository.getpotholedetailsFlow().collect { potholes->
                 val result=potholes
+                allpotholedfromRoom=result
+                AreasUnified()
                 allpotholesfromroomCount=result.size
                 allareasfromroomCount=result.map { it.area_name }.distinct().size
                 totalreportsinroom=result.size
@@ -91,6 +103,8 @@ class UserDetailsScreenViewModel(application: Application): AndroidViewModel(app
             try {
                 repository.StartLiveUpdatedCloud(GotUpdatedPotholes = {potholes->
                     val result=potholes
+                    allpotholesfromCloud=result
+                    AreasUnified()
                     allareasfromcloud=result.map { it.area_name }.distinct().size
                     allpotholesfromcloudCount=result.size
                     CloudStatus=true
@@ -198,5 +212,11 @@ class UserDetailsScreenViewModel(application: Application): AndroidViewModel(app
                 Toast.makeText(application,"Failed to reload user data", Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    fun AreasUnified(){
+        val roomAreas=allpotholedfromRoom.map { it.area_name }
+        val cloudAreas=allpotholesfromCloud.map { it.area_name }
+        UnifiedAreaCount=(roomAreas+cloudAreas).distinct().size
     }
 }

@@ -54,6 +54,7 @@ fun UserDetailFilled(
     totalreportsinroom: Int,
     waitingtoSync: Int,
     cloudStatus: Boolean,
+    UnifiedArea: Int,
     onEditClick: () -> Unit,
     onLogoutClick: () -> Unit,
     onClickRefresh:()-> Unit
@@ -132,7 +133,7 @@ fun UserDetailFilled(
 
                                 CardDetailsStat(
                                     title = "Areas Covered",
-                                    counts = allareasfromcloud+allareasfromroomCount,
+                                    counts = UnifiedArea,
                                     description = "Total Areas Covered In Room And Cloud Servers",
                                     icon =  Icons.Default.Storage,
                                     color= Color(0xFFE18A32),
